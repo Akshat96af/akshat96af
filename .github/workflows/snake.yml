@@ -28,7 +28,9 @@ jobs:
       # Wraps snk's output in the premium card (glow, comet tail, bursts, header).
       # Fails if snk's format changes, so the last good SVG stays published.
       - name: Polish Snake SVG
-        run: node .github/scripts/polish-snake.mjs dist/github-contribution-grid-snake-dark.svg
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" dist  # snk's Docker step leaves dist/ owned by root
+          node .github/scripts/polish-snake.mjs dist/github-contribution-grid-snake-dark.svg
 
       - name: Push Snake SVG to Output Branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
