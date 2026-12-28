@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="100%" fill="none" role="img" aria-labelledby="t d">
   <title id="t">Akshat Joshi</title>
-  <desc id="d">Crafting interfaces that feel alive. A terminal runs git add, commit and push, and a new square lights up on the contribution graph.</desc>
+  <desc id="d">Crafting interfaces that feel alive. A terminal runs git add, commit and push; the commit flies into the contribution graph and a new square lights up.</desc>
   <defs>
-    <!-- System fonts only: GitHub serves README SVGs as images, so web fonts never load. -->
+    <!-- System fonts only: GitHub serves README SVGs as images, so web fonts never load.
+         Motion rule: nothing crisp (text, window edges) ever translates; GitHub rasterizes
+         this as an <img>, and slow sub-pixel moves make text shimmer. Only opacity, light,
+         gradients and soft blurred shapes move. -->
     <style>
       .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif; }
-      .mono { font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace; }
+      .mono { font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace; font-variant-ligatures: none; }
 
-      /* One 10s timeline: add, commit, push, contribution lights up */
+      /* One 10s timeline: add, commit, push, commit flies into the graph, square lights up */
       .term  { animation: termFade 10s linear infinite; }
       .type  { transform-box: fill-box; transform-origin: left center; }
       .t1    { animation: t1 10s steps(11) infinite; }
@@ -20,7 +23,8 @@
       .fill  { transform-box: fill-box; transform-origin: left center; animation: fill 10s cubic-bezier(.4,0,.2,1) infinite; }
       .cell-on   { animation: cellOn 10s linear infinite; }
       .cell-ping { transform-box: fill-box; transform-origin: center; animation: cellPing 10s cubic-bezier(0,0,.2,1) infinite; }
-      .toast { animation: toast 10s cubic-bezier(.2,.8,.2,1) infinite; }
+      .bloom { animation: bloom 10s ease-out infinite; }
+      .toast { animation: toast 10s ease-out infinite; }
       .caret { animation: blink 1s steps(1) infinite; }
 
       @keyframes termFade { 0%, 93% { opacity: 1; } 97%, 100% { opacity: 0; } }
@@ -30,35 +34,32 @@
       @keyframes a3  { 0%, 31.9% { opacity: 0; } 32%, 100% { opacity: 1; } }
       @keyframes a5  { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
       @keyframes a5b { 0%, 59.9% { opacity: 0; } 60%, 100% { opacity: 1; } }
-      @keyframes a6  { 0%, 62.9% { opacity: 0; } 63%, 100% { opacity: 1; } }
+      @keyframes a6  { 0%, 66.9% { opacity: 0; } 67%, 100% { opacity: 1; } }
       @keyframes fill { 0%, 50% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
-      @keyframes cellOn { 0%, 65% { opacity: 0; } 67%, 100% { opacity: 1; } }
+      @keyframes cellOn { 0%, 65% { opacity: 0; } 66.5%, 100% { opacity: 1; } }
       @keyframes cellPing {
         0%, 65%   { transform: scale(1); opacity: 0; }
         65.5%     { opacity: .9; }
-        80%, 100% { transform: scale(3.4); opacity: 0; }
+        73%, 100% { transform: scale(2.4); opacity: 0; }
       }
-      @keyframes toast {
-        0%, 64%   { transform: translateY(12px); opacity: 0; }
-        69%, 88%  { transform: translateY(0); opacity: 1; }
-        93%, 100% { transform: translateY(4px); opacity: 0; }
-      }
+      @keyframes bloom    { 0%, 65% { opacity: 0; } 67% { opacity: 1; } 88%, 100% { opacity: 0; } }
+      @keyframes toast    { 0%, 67% { opacity: 0; } 71%, 89% { opacity: 1; } 93%, 100% { opacity: 0; } }
       @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 
       /* Ambient */
-      .float { animation: float 7s ease-in-out infinite; }
       .drift-a { animation: driftA 16s ease-in-out infinite alternate; transform-origin: 170px 30px; }
       .drift-b { animation: driftB 19s ease-in-out infinite alternate; transform-origin: 760px 180px; }
       .drift-c { animation: driftC 13s ease-in-out infinite alternate; transform-origin: 470px 340px; }
-      .glyph   { animation: rise 12s linear infinite; }
+      .tw      { animation: tw 7s ease-in-out infinite; }
       .spot    { animation: spot 18s ease-in-out infinite; }
-      .ping  { transform-box: fill-box; transform-origin: center; animation: ping 2.4s cubic-bezier(0,0,.2,1) infinite; }
+      .ping    { transform-box: fill-box; transform-origin: center; animation: ping 2.4s cubic-bezier(0,0,.2,1) infinite; }
       .sheen-move { animation: sheen 7s cubic-bezier(.4,0,.2,1) infinite; }
-      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      .pill-sweep { animation: pillSweep 9s cubic-bezier(.4,0,.2,1) infinite; }
+      .beam    { animation: beam 16s linear infinite; }
       @keyframes driftA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(130px, 40px) scale(1.15); } 100% { transform: translate(40px, 80px) scale(.9); } }
       @keyframes driftB { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-150px, -60px) scale(1.2); } 100% { transform: translate(-40px, 30px) scale(.95); } }
       @keyframes driftC { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(230px, -50px) scale(1.25); } 100% { transform: translate(-130px, -20px) scale(1.1); } }
-      @keyframes rise { 0% { transform: translateY(26px); opacity: 0; } 25%, 70% { opacity: 1; } 100% { transform: translateY(-38px); opacity: 0; } }
+      @keyframes tw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
       @keyframes spot {
         0%, 100% { transform: translate(200px, 80px); }
         20% { transform: translate(470px, 250px); }
@@ -68,18 +69,20 @@
       }
       @keyframes ping  { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(3); opacity: 0; } }
       @keyframes sheen { 0%, 55% { transform: translateX(-260px); } 100% { transform: translateX(560px); } }
+      @keyframes pillSweep { 0%, 40% { transform: translateX(-140px); } 85%, 100% { transform: translateX(640px); } }
+      @keyframes beam { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
 
       @media (prefers-reduced-motion: reduce) {
         * { animation: none !important; }
         .type, .fill { transform: none; }
         .a3, .a5, .a5b, .a6, .cell-on, .toast { opacity: 1; }
-        .cell-ping { opacity: 0; }
+        .cell-ping, .bloom, .beam, .spark { display: none; }
       }
     </style>
 
     <clipPath id="card"><rect width="960" height="320" rx="20"/></clipPath>
 
-    <!-- Light -->
+    <!-- Ambient light -->
     <radialGradient id="glow-a" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(170 30) scale(420 260)">
       <stop stop-color="#4F46E5" stop-opacity=".30"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/>
     </radialGradient>
@@ -89,8 +92,17 @@
     <radialGradient id="glow-c" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 340) scale(300 140)">
       <stop stop-color="#A855F7" stop-opacity=".14"/><stop offset="1" stop-color="#A855F7" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="vignette" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(480 150) scale(620 300)">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </radialGradient>
+    <radialGradient id="term-back" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(754 160) scale(250 170)">
+      <stop stop-color="#6366F1" stop-opacity=".22"/><stop offset=".6" stop-color="#6366F1" stop-opacity=".05"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(887 240) scale(150 110)">
+      <stop stop-color="#3FB950" stop-opacity=".38"/><stop offset=".5" stop-color="#2EA043" stop-opacity=".1"/><stop offset="1" stop-color="#2EA043" stop-opacity="0"/>
+    </radialGradient>
 
-    <!-- Dot grid, faded toward the edges -->
+    <!-- Dot grid, faded toward the edges, with a roaming spotlight -->
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="11" cy="11" r=".9" fill="#fff" fill-opacity=".10"/>
     </pattern>
@@ -106,11 +118,13 @@
     <mask id="spot-mask"><rect class="spot" x="-180" y="-130" width="360" height="260" fill="url(#spot-grad)"/></mask>
     <mask id="grid-mask"><rect width="960" height="320" fill="url(#fade)"/></mask>
 
-    <!-- Film grain -->
     <filter id="grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
       <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0"/>
     </filter>
+    <filter id="blur-lg" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="blur-sm" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="beam-glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 
     <linearGradient id="top-edge" x1="80" x2="880" y1="0" y2="0" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff" stop-opacity="0"/>
@@ -120,7 +134,7 @@
     </linearGradient>
 
     <!-- Type -->
-    <linearGradient id="name-fill" x1="0" y1="100" x2="0" y2="156" gradientUnits="userSpaceOnUse">
+    <linearGradient id="name-fill" x1="0" y1="112" x2="0" y2="168" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#C7D2FE"/>
     </linearGradient>
     <linearGradient id="sheen" x1="0" x2="120" y1="0" y2="0" gradientUnits="userSpaceOnUse">
@@ -129,31 +143,49 @@
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="name-clip">
-      <text class="sans" x="56" y="152" font-size="60" font-weight="800" letter-spacing="-1.8">Akshat Joshi</text>
+      <text class="sans" x="56" y="164" font-size="60" font-weight="800" letter-spacing="-1.8">Akshat Joshi</text>
     </clipPath>
     <linearGradient id="alive" x1="0" x2="1" y1="0" y2="0">
       <stop stop-color="#67E8F9"/><stop offset=".5" stop-color="#A5B4FC"/><stop offset="1" stop-color="#F0ABFC"/>
       <animate attributeName="x1" values="0;-1;0" dur="6s" repeatCount="indefinite"/>
       <animate attributeName="x2" values="1;0;1" dur="6s" repeatCount="indefinite"/>
     </linearGradient>
+    <linearGradient id="pill-sheen" x1="0" x2="90" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pill-stroke" x1="0" y1="0" x2="0" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/>
+    </linearGradient>
+    <clipPath id="pills">
+      <rect x="56"  y="222" width="73"  height="28" rx="14"/>
+      <rect x="137" y="222" width="99"  height="28" rx="14"/>
+      <rect x="244" y="222" width="97"  height="28" rx="14"/>
+      <rect x="349" y="222" width="110" height="28" rx="14"/>
+      <rect x="467" y="222" width="97"  height="28" rx="14"/>
+    </clipPath>
 
     <!-- Terminal -->
     <filter id="win-shadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity=".55"/>
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000" flood-opacity=".6"/>
     </filter>
     <filter id="soft-shadow" x="-30%" y="-40%" width="160%" height="200%">
       <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".5"/>
     </filter>
+    <linearGradient id="win-fill" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E131A"/><stop offset="1" stop-color="#0A0D12"/>
+    </linearGradient>
     <linearGradient id="win-stroke" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+      <stop stop-color="#fff" stop-opacity=".20"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="14" x2="302" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="push-bar" x1="0" y1="0" x2="1" y2="0">
       <stop stop-color="#238636"/><stop offset="1" stop-color="#3FB950"/>
     </linearGradient>
-    <!-- Typing reveals (sized a little past each line) -->
-    <clipPath id="c1"><rect class="type t1" x="18" y="48" width="84"  height="16"/></clipPath>
-    <clipPath id="c2"><rect class="type t2" x="18" y="68" width="244" height="16"/></clipPath>
-    <clipPath id="c4"><rect class="type t4" x="18" y="108" width="158" height="16"/></clipPath>
+    <clipPath id="c1"><rect class="type t1" x="18" y="48" width="72.6" height="16"/></clipPath>
+    <clipPath id="c2"><rect class="type t2" x="18" y="68" width="231" height="16"/></clipPath>
+    <clipPath id="c4"><rect class="type t4" x="18" y="108" width="145.2" height="16"/></clipPath>
   </defs>
 
   <g clip-path="url(#card)">
@@ -165,217 +197,249 @@
     <rect width="960" height="320" fill="url(#dots)" mask="url(#grid-mask)"/>
     <rect width="960" height="320" fill="url(#dots-hi)" mask="url(#spot-mask)"/>
 
-    <!-- Code glyphs drifting upward -->
+    <!-- Code glyphs: fixed in place, they only breathe -->
     <g class="mono" opacity=".22">
-      <text class="glyph" x="24" y="40" font-size="13" fill="#A5B4FC" style="animation-duration:13s;animation-delay:-2s">{ }</text>
-      <text class="glyph" x="150" y="300" font-size="12" fill="#67E8F9" style="animation-duration:11s;animation-delay:-7s">&lt;/&gt;</text>
-      <text class="glyph" x="300" y="48" font-size="12" fill="#7EE787" style="animation-duration:14s;animation-delay:-9s">=&gt;</text>
-      <text class="glyph" x="420" y="300" font-size="11" fill="#7EE787" style="animation-duration:12s;animation-delay:-4s">git</text>
-      <text class="glyph" x="470" y="70" font-size="12" fill="#F0ABFC" style="animation-duration:15s;animation-delay:-11s">( )</text>
-      <text class="glyph" x="548" y="168" font-size="12" fill="#A5B4FC" style="animation-duration:12s;animation-delay:-1s">[ ]</text>
-      <text class="glyph" x="250" y="290" font-size="11" fill="#A5B4FC" style="animation-duration:13s;animation-delay:-5s">&amp;&amp;</text>
-      <text class="glyph" x="565" y="300" font-size="11" fill="#3FB950" style="animation-duration:10s;animation-delay:-8s">+1</text>
-      <text class="glyph" x="40" y="280" font-size="12" fill="#67E8F9" style="animation-duration:14s;animation-delay:-12s">::</text>
-      <text class="glyph" x="520" y="40" font-size="13" fill="#67E8F9" style="animation-duration:11s;animation-delay:-3s">#</text>
-      <text class="glyph" x="640" y="30" font-size="12" fill="#F0ABFC" style="animation-duration:12s;animation-delay:-6s">*</text>
-      <text class="glyph" x="930" y="120" font-size="13" fill="#A5B4FC" style="animation-duration:13s;animation-delay:-10s">~</text>
-      <text class="glyph" x="930" y="290" font-size="13" fill="#7EE787" style="animation-duration:11s;animation-delay:-2.5s">;</text>
-      <text class="glyph" x="380" y="92" font-size="11" fill="#F0ABFC" style="animation-duration:16s;animation-delay:-13s">@</text>
-      <text class="glyph" x="690" y="305" font-size="12" fill="#67E8F9" style="animation-duration:14s;animation-delay:-6.5s">{ }</text>
+      <text class="tw" x="24"  y="40"  font-size="13" fill="#A5B4FC" style="animation-delay:-1s">{ }</text>
+      <text class="tw" x="150" y="296" font-size="12" fill="#67E8F9" style="animation-delay:-4s">&lt;/&gt;</text>
+      <text class="tw" x="300" y="48"  font-size="12" fill="#7EE787" style="animation-delay:-2.5s">=&gt;</text>
+      <text class="tw" x="420" y="300" font-size="11" fill="#7EE787" style="animation-delay:-5.5s">git</text>
+      <text class="tw" x="480" y="64"  font-size="12" fill="#F0ABFC" style="animation-delay:-3s">( )</text>
+      <text class="tw" x="270" y="290" font-size="11" fill="#A5B4FC" style="animation-delay:-6s">&amp;&amp;</text>
+      <text class="tw" x="40"  y="284" font-size="12" fill="#67E8F9" style="animation-delay:-1.8s">::</text>
+      <text class="tw" x="530" y="34"  font-size="13" fill="#67E8F9" style="animation-delay:-4.6s">#</text>
+      <text class="tw" x="570" y="298" font-size="11" fill="#3FB950" style="animation-delay:-0.6s">+1</text>
+      <text class="tw" x="936" y="118" font-size="13" fill="#A5B4FC" style="animation-delay:-3.7s">~</text>
     </g>
+    <rect width="960" height="320" fill="url(#vignette)"/>
     <rect width="960" height="320" filter="url(#grain)"/>
 
     <!-- ============ LEFT: IDENTITY ============ -->
-    <g transform="translate(0 -20)">
-    <!-- Name + passing sheen -->
-    <text class="sans" x="56" y="152" font-size="60" font-weight="800" letter-spacing="-1.8" fill="url(#name-fill)">Akshat Joshi</text>
-    <g clip-path="url(#name-clip)" opacity=".85">
-      <rect class="sheen-move" x="0" y="96" width="120" height="70" fill="url(#sheen)" transform="skewX(-20)"/>
+    <!-- Handle -->
+    <g transform="translate(56 74)">
+      <rect x=".5" y=".5" width="111" height="23" rx="11.5" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".1"/>
+      <circle class="ping" cx="13" cy="12" r="3" fill="#3FB950"/>
+      <circle cx="13" cy="12" r="3" fill="#3FB950"/>
+      <text class="mono" x="24" y="16" font-size="11" fill="#A5B4FC">@Akshat96af</text>
+    </g>
+
+    <!-- Name: soft glow, gradient, passing sheen -->
+    <text class="sans" x="56" y="164" font-size="60" font-weight="800" letter-spacing="-1.8" fill="#6366F1" opacity=".45" filter="url(#blur-lg)">Akshat Joshi</text>
+    <text class="sans" x="56" y="164" font-size="60" font-weight="800" letter-spacing="-1.8" fill="url(#name-fill)">Akshat Joshi</text>
+    <g clip-path="url(#name-clip)" opacity=".6">
+      <g transform="skewX(-20)">
+        <rect class="sheen-move" x="0" y="100" width="120" height="76" fill="url(#sheen)"/>
+      </g>
     </g>
 
     <!-- Tagline -->
-    <text class="sans" x="57" y="190" font-size="18" font-weight="500" letter-spacing="-.2" fill="#94A3B8">Crafting interfaces that feel <tspan font-weight="700" fill="url(#alive)">alive</tspan></text>
+    <text class="sans" x="57" y="200" font-size="18" font-weight="500" letter-spacing="-.2" fill="#94A3B8">Crafting interfaces that feel <tspan font-weight="700" fill="url(#alive)">alive</tspan></text>
 
     <!-- Stack -->
     <g class="sans" font-size="12" font-weight="500" fill="#E2E8F0">
-      <g transform="translate(56 218)">
-        <rect x=".5" y=".5" width="69" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="#fff" stroke-opacity=".09"/>
-        <circle cx="14" cy="14" r="3" fill="#61DAFB"/><text x="24" y="18">React</text>
+      <g transform="translate(56 222)">
+        <rect x=".5" y=".5" width="72" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="url(#pill-stroke)"/>
+        <g transform="translate(14 14)" stroke="#61DAFB" stroke-width="1" fill="none">
+          <ellipse rx="6.4" ry="2.5"/><ellipse rx="6.4" ry="2.5" transform="rotate(60)"/><ellipse rx="6.4" ry="2.5" transform="rotate(120)"/>
+          <circle r="1.3" fill="#61DAFB" stroke="none"/>
+        </g>
+        <text x="27" y="18">React</text>
       </g>
-      <g transform="translate(134 218)">
-        <rect x=".5" y=".5" width="95" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="#fff" stroke-opacity=".09"/>
-        <circle cx="14" cy="14" r="3" fill="#3B82F6"/><text x="24" y="18">TypeScript</text>
+      <g transform="translate(137 222)">
+        <rect x=".5" y=".5" width="98" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="url(#pill-stroke)"/>
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="#3178C6"/>
+        <text x="18.4" y="17.9" font-size="5.6" font-weight="800" fill="#fff" text-anchor="end">TS</text>
+        <text x="27" y="18">TypeScript</text>
       </g>
-      <g transform="translate(238 218)">
-        <rect x=".5" y=".5" width="93" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="#fff" stroke-opacity=".09"/>
-        <circle cx="14" cy="14" r="3" fill="#FACC15"/><text x="24" y="18">JavaScript</text>
+      <g transform="translate(244 222)">
+        <rect x=".5" y=".5" width="96" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="url(#pill-stroke)"/>
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="#F7DF1E"/>
+        <text x="18.4" y="17.9" font-size="5.6" font-weight="800" fill="#16181D" text-anchor="end">JS</text>
+        <text x="27" y="18">JavaScript</text>
       </g>
-      <g transform="translate(340 218)">
-        <rect x=".5" y=".5" width="106" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="#fff" stroke-opacity=".09"/>
-        <circle cx="14" cy="14" r="3" fill="#F97316"/><text x="24" y="18">HTML &amp; CSS</text>
+      <g transform="translate(349 222)">
+        <rect x=".5" y=".5" width="109" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="url(#pill-stroke)"/>
+        <g transform="translate(8.5 7.8)">
+          <path d="M0 0h5.5v12L1 10.4z" fill="#E34F26"/>
+          <path d="M5.5 0H11l-1 10.4L5.5 12z" fill="#2965F1"/>
+          <path d="M5.5 0H11l-1 10.4L5.5 12z" fill="#fff" fill-opacity=".08"/>
+        </g>
+        <text x="27" y="18">HTML &amp; CSS</text>
       </g>
-      <g transform="translate(455 218)">
-        <rect x=".5" y=".5" width="93" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="#fff" stroke-opacity=".09"/>
-        <circle cx="14" cy="14" r="3" fill="#A855F7"/><text x="24" y="18">Extensions</text>
+      <g transform="translate(467 222)">
+        <rect x=".5" y=".5" width="96" height="27" rx="13.5" fill="#fff" fill-opacity=".035" stroke="url(#pill-stroke)"/>
+        <path transform="translate(8 6.6)" d="M1 4H3.6A1.7 1.7 0 1 1 7 4H9.6V6.6A1.7 1.7 0 1 1 9.6 10V12.6H1Z" fill="#A855F7"/>
+        <text x="27" y="18">Extensions</text>
       </g>
     </g>
-
+    <g clip-path="url(#pills)">
+      <rect class="pill-sweep" x="0" y="222" width="90" height="28" fill="url(#pill-sheen)"/>
     </g>
 
     <!-- ============ RIGHT: GIT PUSH TERMINAL ============ -->
-    <g transform="translate(596 42)">
-      <g class="float">
-        <!-- Window -->
-        <g filter="url(#win-shadow)"><rect width="316" height="220" rx="14" fill="#0D1117"/></g>
-        <path d="M14 .5h288a13.5 13.5 0 0 1 13.5 13.5V34H.5V14A13.5 13.5 0 0 1 14 .5Z" fill="#161B22"/>
-        <path d="M.5 34.5h315" stroke="#30363D"/>
-        <rect x=".5" y=".5" width="315" height="219" rx="13.5" stroke="url(#win-stroke)"/>
+    <rect width="960" height="320" fill="url(#term-back)"/>
+    <rect class="bloom" width="960" height="320" fill="url(#bloom-grad)"/>
+    <g transform="translate(596 44)">
+      <!-- Window -->
+      <g filter="url(#win-shadow)"><rect width="316" height="220" rx="14" fill="url(#win-fill)"/></g>
+      <path d="M14 .5h288a13.5 13.5 0 0 1 13.5 13.5V34H.5V14A13.5 13.5 0 0 1 14 .5Z" fill="#161B22"/>
+      <path d="M.5 34.5h315" stroke="#30363D"/>
+      <rect x=".5" y=".5" width="315" height="219" rx="13.5" stroke="url(#win-stroke)"/>
+      <path d="M22 1h272" stroke="url(#glass)"/>
 
-        <!-- Chrome -->
-        <circle cx="18" cy="17" r="4.5" fill="#FF5F57" fill-opacity=".85"/>
-        <circle cx="32" cy="17" r="4.5" fill="#FEBC2E" fill-opacity=".85"/>
-        <circle cx="46" cy="17" r="4.5" fill="#28C840" fill-opacity=".85"/>
-        <text class="mono" x="158" y="21" font-size="10.5" fill="#8B949E" text-anchor="middle">~/projects</text>
-        <rect x="244" y="9" width="58" height="16" rx="8" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".08"/>
-        <g transform="translate(252 11)" stroke="#7EE787" stroke-width="1.2" fill="none" stroke-linecap="round">
-          <circle cx="2.5" cy="2.5" r="1.6"/><circle cx="2.5" cy="9.5" r="1.6"/><circle cx="8" cy="3.5" r="1.6"/>
-          <path d="M2.5 4.1v3.8M8 5.1c0 2.2-5.5 1.6-5.5 2.8"/>
-        </g>
-        <text class="mono" x="266" y="20.5" font-size="10" fill="#E6EDF3">main</text>
+      <!-- Chrome -->
+      <circle cx="18" cy="17" r="4.5" fill="#FF5F57" fill-opacity=".9"/>
+      <circle cx="32" cy="17" r="4.5" fill="#FEBC2E" fill-opacity=".9"/>
+      <circle cx="46" cy="17" r="4.5" fill="#28C840" fill-opacity=".9"/>
+      <text class="mono" x="158" y="21" font-size="10.5" fill="#8B949E" text-anchor="middle">~/projects</text>
+      <rect x="244" y="9" width="58" height="16" rx="8" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".08"/>
+      <g transform="translate(252 11)" stroke="#7EE787" stroke-width="1.2" fill="none" stroke-linecap="round">
+        <circle cx="2.5" cy="2.5" r="1.6"/><circle cx="2.5" cy="9.5" r="1.6"/><circle cx="8" cy="3.5" r="1.6"/>
+        <path d="M2.5 4.1v3.8M8 5.1c0 2.2-5.5 1.6-5.5 2.8"/>
+      </g>
+      <text class="mono" x="266" y="20.5" font-size="10" fill="#E6EDF3">main</text>
 
-        <!-- Session -->
-        <g class="term mono" font-size="11" fill="#E6EDF3">
-          <text x="18" y="60" clip-path="url(#c1)"><tspan fill="#7EE787">$</tspan> git add <tspan fill="#8B949E">.</tspan></text>
-          <text x="18" y="80" clip-path="url(#c2)"><tspan fill="#7EE787">$</tspan> git commit -m <tspan fill="#A5D6FF">"feat: new project"</tspan></text>
-          <text class="a3" x="18" y="98" fill="#8B949E">[main <tspan fill="#FFA657">3f9c2a1</tspan>] feat: new project</text>
-          <text x="18" y="120" clip-path="url(#c4)"><tspan fill="#7EE787">$</tspan> git push origin <tspan fill="#D2A8FF">main</tspan></text>
-          <g class="a5">
-            <text x="18" y="138" fill="#8B949E">Writing objects:</text>
-            <rect x="132" y="131" width="100" height="5" rx="2.5" fill="#21262D"/>
-            <rect class="fill" x="132" y="131" width="100" height="5" rx="2.5" fill="url(#push-bar)"/>
-            <text class="a5b" x="240" y="138" fill="#E6EDF3">100%</text>
-          </g>
-          <g class="a6">
-            <path d="M19 152l2.6 2.6 5-5.2" stroke="#3FB950" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="32" y="156">main -&gt; main <tspan fill="#8B949E">github.com/Akshat96af</tspan></text>
-            <rect class="caret" x="18" y="163" width="6.5" height="2" fill="#E6EDF3"/>
-          </g>
+      <!-- Session -->
+      <g class="term mono" font-size="11" fill="#E6EDF3">
+        <text x="18" y="60" clip-path="url(#c1)" textLength="72.6" lengthAdjust="spacing"><tspan fill="#7EE787">$</tspan> git add <tspan fill="#8B949E">.</tspan></text>
+        <text x="18" y="80" clip-path="url(#c2)" textLength="231" lengthAdjust="spacing"><tspan fill="#7EE787">$</tspan> git commit -m <tspan fill="#A5D6FF">"feat: new project"</tspan></text>
+        <text class="a3" x="18" y="98" fill="#8B949E">[main <tspan fill="#FFA657">3f9c2a1</tspan>] feat: new project</text>
+        <text x="18" y="120" clip-path="url(#c4)" textLength="145.2" lengthAdjust="spacing"><tspan fill="#7EE787">$</tspan> git push origin <tspan fill="#D2A8FF">main</tspan></text>
+        <g class="a5">
+          <text x="18" y="138" fill="#8B949E">Writing objects:</text>
+          <rect x="132" y="131" width="100" height="5" rx="2.5" fill="#21262D"/>
+          <rect class="fill" x="132" y="131" width="100" height="5" rx="2.5" fill="url(#push-bar)"/>
+          <text class="a5b" x="240" y="138" fill="#E6EDF3">100%</text>
         </g>
+        <g class="a6">
+          <path d="M19 152l2.6 2.6 5-5.2" stroke="#3FB950" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="32" y="156">main -&gt; main <tspan fill="#8B949E">github.com/Akshat96af</tspan></text>
+          <rect class="caret" x="18" y="163" width="6.5" height="2" fill="#E6EDF3"/>
+        </g>
+      </g>
 
-        <!-- Contribution graph: the push adds today's square -->
-        <g transform="translate(18 174)">
-          <rect x="0" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="0" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="0" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="9" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="9" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="9" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="18" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="18" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="18" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="27" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="27" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="27" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="36" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="36" y="9" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="36" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="45" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="45" y="9" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="45" y="18" width="7" height="7" rx="1.5" fill="#39D353"/>
-          <rect x="54" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="54" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="54" y="18" width="7" height="7" rx="1.5" fill="#39D353"/>
-          <rect x="63" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="63" y="9" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="63" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="72" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="72" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="72" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="81" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="81" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="81" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="90" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="90" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="90" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="99" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="99" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="99" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="108" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="108" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="108" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="117" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="117" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="117" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="126" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="126" y="9" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="126" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="135" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="135" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="135" y="18" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="144" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="144" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="144" y="18" width="7" height="7" rx="1.5" fill="#39D353"/>
-          <rect x="153" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="153" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="153" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="162" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="162" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="162" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="171" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="171" y="9" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="171" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="180" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="180" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="180" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="189" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="189" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="189" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="198" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="198" y="9" width="7" height="7" rx="1.5" fill="#39D353"/>
-          <rect x="198" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="207" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="207" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="207" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="216" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="216" y="9" width="7" height="7" rx="1.5" fill="#39D353"/>
-          <rect x="216" y="18" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="225" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="225" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="225" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="234" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="234" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="234" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="243" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="243" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="243" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
-          <rect x="252" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="252" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="252" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="261" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="261" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
-          <rect x="261" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="270" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
-          <rect x="270" y="9" width="7" height="7" rx="1.5" fill="#26A641"/>
-          <rect x="270" y="18" width="7" height="7" rx="1.5" fill="#161B22" stroke="#fff" stroke-opacity=".06" stroke-width=".5"/>
-          <rect class="cell-ping" x="270" y="18" width="7" height="7" rx="1.5" stroke="#39D353" stroke-width="1"/>
-          <rect class="cell-on" x="270" y="18" width="7" height="7" rx="1.5" fill="#39D353"/>
-        </g>
+      <!-- Contribution graph: the push adds today's square -->
+      <g transform="translate(18 174)">
+        <rect x="0" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="0" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="0" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="9" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="9" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="9" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="18" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="18" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="18" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="27" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="27" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="27" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="36" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="36" y="9" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="36" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="45" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="45" y="9" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="45" y="18" width="7" height="7" rx="1.5" fill="#39D353"/>
+        <rect x="54" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="54" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="54" y="18" width="7" height="7" rx="1.5" fill="#39D353"/>
+        <rect x="63" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="63" y="9" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="63" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="72" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="72" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="72" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="81" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="81" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="81" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="90" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="90" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="90" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="99" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="99" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="99" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="108" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="108" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="108" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="117" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="117" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="117" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="126" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="126" y="9" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="126" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="135" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="135" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="135" y="18" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="144" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="144" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="144" y="18" width="7" height="7" rx="1.5" fill="#39D353"/>
+        <rect x="153" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="153" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="153" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="162" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="162" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="162" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="171" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="171" y="9" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="171" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="180" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="180" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="180" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="189" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="189" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="189" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="198" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="198" y="9" width="7" height="7" rx="1.5" fill="#39D353"/>
+        <rect x="198" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="207" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="207" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="207" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="216" y="0" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="216" y="9" width="7" height="7" rx="1.5" fill="#39D353"/>
+        <rect x="216" y="18" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="225" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="225" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="225" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="234" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="234" y="9" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="234" y="18" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="243" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="243" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="243" y="18" width="7" height="7" rx="1.5" fill="#006D32"/>
+        <rect x="252" y="0" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="252" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="252" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="261" y="0" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="261" y="9" width="7" height="7" rx="1.5" fill="#161B22"/>
+        <rect x="261" y="18" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="270" y="0" width="7" height="7" rx="1.5" fill="#0E4429"/>
+        <rect x="270" y="9" width="7" height="7" rx="1.5" fill="#26A641"/>
+        <rect x="270" y="18" width="7" height="7" rx="1.5" fill="#161B22" stroke="#fff" stroke-opacity=".06" stroke-width=".5"/>
+        <rect class="cell-ping" x="270" y="18" width="7" height="7" rx="1.5" stroke="#39D353" stroke-width="1"/>
+        <rect class="cell-on" x="270" y="18" width="7" height="7" rx="1.5" fill="#39D353"/>
+      </g>
+
+      <!-- The commit: a spark leaves the finished push and lands on today's square -->
+      <g class="spark" opacity="0">
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;.6;.605;.65;.658;1" values="0;0;1;1;0;0"/>
+        <animateMotion dur="10s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.6;.65;1" keyPoints="0;0;1;1" keySplines="0 0 1 1;.4 0 .6 1;0 0 1 1" path="M232 133.5C232 161 291.5 151 291.5 195.5"/>
+        <circle r="9" fill="#3FB950" opacity=".7" filter="url(#blur-sm)"/>
+        <circle r="2.6" fill="#ECFDF3"/>
       </g>
     </g>
 
     <!-- Toast -->
-    <g transform="translate(710 262)">
-      <g class="toast">
-        <g filter="url(#soft-shadow)"><rect width="186" height="36" rx="11" fill="#161B22"/></g>
-        <rect x=".5" y=".5" width="185" height="35" rx="10.5" stroke="#3FB950" stroke-opacity=".3"/>
-        <path transform="translate(12 10.5) scale(.75)" fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" fill="#E6EDF3"/>
-        <text class="sans" x="36" y="22" font-size="12" font-weight="600" fill="#E6EDF3">Pushed to main</text>
-        <text class="mono" x="174" y="22" font-size="10.5" fill="#8B949E" text-anchor="end">3f9c2a1</text>
-      </g>
+    <g class="toast" transform="translate(726 274)">
+      <g filter="url(#soft-shadow)"><rect width="186" height="36" rx="11" fill="#161B22"/></g>
+      <rect x=".5" y=".5" width="185" height="35" rx="10.5" stroke="#3FB950" stroke-opacity=".35"/>
+      <path transform="translate(12 10.5) scale(.75)" fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" fill="#E6EDF3"/>
+      <text class="sans" x="36" y="22" font-size="12" font-weight="600" fill="#E6EDF3">Pushed to main</text>
+      <text class="mono" x="174" y="22" font-size="10.5" fill="#8B949E" text-anchor="end">3f9c2a1</text>
     </g>
 
     <!-- ============ FINISH ============ -->
     <path d="M80 .6h800" stroke="url(#top-edge)"/>
+    <!-- Border beam: one soft light orbiting the frame -->
+    <g filter="url(#beam-glow)" fill="none" stroke-linecap="round">
+      <path class="beam" pathLength="1000" stroke-dasharray="90 910" stroke="#A5B4FC" stroke-opacity=".45" stroke-width="1.2" d="M20 .7H940A19.3 19.3 0 0 1 959.3 20V300A19.3 19.3 0 0 1 940 319.3H20A19.3 19.3 0 0 1 .7 300V20A19.3 19.3 0 0 1 20 .7Z"/>
+    </g>
   </g>
   <rect x=".5" y=".5" width="959" height="319" rx="19.5" stroke="#fff" stroke-opacity=".08"/>
 </svg>

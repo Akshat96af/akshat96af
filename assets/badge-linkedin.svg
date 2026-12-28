@@ -1,28 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 38" width="140" height="38" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 40" width="148" height="40" fill="none" role="img" aria-label="LinkedIn">
+  <title>LinkedIn</title>
   <defs>
-    <linearGradient id="li-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141620"/>
-      <stop offset="100%" stop-color="#0A0B10"/>
-    </linearGradient>
     <style>
-      .btn-text {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
-        font-size: 13px;
-        font-weight: 600;
-        fill: #F1F5F9;
-        letter-spacing: -0.2px;
-      }
+      .t { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', Inter, Roboto, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: -.2px; fill: #F1F5F9; }
+      .sweep { animation: sweep 7s cubic-bezier(.4,0,.2,1) .6s infinite backwards; }
+      @keyframes sweep { 0%, 62% { transform: translateX(-70px); } 92%, 100% { transform: translateX(168px); } }
+      @media (prefers-reduced-motion: reduce) { .sweep { animation: none; opacity: 0; } }
     </style>
+    <clipPath id="pill"><rect width="148" height="40" rx="20.0"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#171A27"/><stop offset="1" stop-color="#0B0C12"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="hi" x1="20" x2="128" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(24 20) scale(56 34)"><stop stop-color="#3B82F6" stop-opacity=".20"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sh" x1="0" x2="50" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    
   </defs>
-  <rect x="0.5" y="0.5" width="139" height="37" rx="18.5" fill="url(#li-bg)" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1"/>
-  <!-- LinkedIn Vector Icon -->
-  <g transform="translate(14, 10)">
-    <rect x="0" y="0" width="18" height="18" rx="3.5" fill="#0A66C2"/>
-    <circle cx="4.5" cy="4.5" r="1.3" fill="#FFFFFF"/>
-    <rect x="3.4" y="7" width="2.2" height="7.5" fill="#FFFFFF"/>
-    <path d="M7.8 7H9.9V8.05C10.2 7.5 10.9 7 12 7C14.1 7 14.6 8.35 14.6 10.3V14.5H12.4V10.7C12.4 9.6 12.1 8.85 11 8.85C9.8 8.85 9.4 9.7 9.4 10.7V14.5H7.8V7Z" fill="#FFFFFF"/>
+  <g clip-path="url(#pill)">
+    <rect width="148" height="40" fill="url(#bg)"/>
+    <rect width="148" height="40" fill="url(#glow)"/>
+    <g transform="skewX(-20)"><rect class="sweep" x="0" y="0" width="50" height="40" fill="url(#sh)"/></g>
   </g>
-  <text class="btn-text" x="42" y="23.5">LinkedIn</text>
-  <!-- Arrow -->
-  <path d="M116 19 L122 19 M119 16 L122 19 L119 22" stroke="#64748B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x=".5" y=".5" width="147" height="39" rx="19.5" stroke="url(#edge)"/>
+  <path d="M20 1.2H128" stroke="url(#hi)"/>
+  <circle cx="24" cy="20" r="13.5" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".08"/>
+  <g transform="translate(16.4 12.4) scale(.85)"><rect width="18" height="18" rx="3.5" fill="#0A66C2"/><circle cx="4.5" cy="4.5" r="1.3" fill="#fff"/><rect x="3.4" y="7" width="2.2" height="7.5" fill="#fff"/><path fill="#fff" d="M7.8 7H9.9V8.05C10.2 7.5 10.9 7 12 7C14.1 7 14.6 8.35 14.6 10.3V14.5H12.4V10.7C12.4 9.6 12.1 8.85 11 8.85C9.8 8.85 9.4 9.7 9.4 10.7V14.5H7.8V7Z"/></g>
+  <text class="t" x="46" y="24.6">LinkedIn</text>
+  <path d="M122.5 23.5l7-7M124.5 16.5h5v5" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

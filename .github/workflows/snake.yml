@@ -23,8 +23,12 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#4F46E5&color_dots=#F8FAFC,#C7D2FE,#818CF8,#4F46E5,#312E81
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#22D3EE&color_dots=#08090D,#1E1B4B,#3730A3,#6366F1,#22D3EE
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#22D3EE&color_dots=#10121A,#34317E,#5046CB,#818CF8,#22D3EE
+
+      # Wraps snk's output in the premium card (glow, comet tail, bursts, header).
+      # Fails if snk's format changes, so the last good SVG stays published.
+      - name: Polish Snake SVG
+        run: node .github/scripts/polish-snake.mjs dist/github-contribution-grid-snake-dark.svg
 
       - name: Push Snake SVG to Output Branch
         uses: crazy-max/ghaction-github-pages@v3.1.0

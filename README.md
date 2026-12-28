@@ -1,23 +1,19 @@
 <div align="center">
 
-  <img src="./assets/hero.svg?v=15" alt="Akshat Joshi" width="100%" />
+  <img src="./assets/hero.svg?v=16" alt="Akshat Joshi" width="100%" />
 
   <br/><br/>
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Akshat96af/Akshat96af/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Akshat96af/Akshat96af/output/github-contribution-grid-snake.svg">
-    <img alt="Contribution Snake" src="https://raw.githubusercontent.com/Akshat96af/Akshat96af/output/github-contribution-grid-snake-dark.svg" width="100%" />
-  </picture>
+  <img alt="Contribution snake" src="https://raw.githubusercontent.com/Akshat96af/Akshat96af/output/github-contribution-grid-snake-dark.svg" width="100%" />
 
   <br/><br/>
 
   <p align="center">
-    <a href="https://github.com/Akshat96af/Everything-Built-So-Far"><img src="./assets/badge-projects.svg" alt="Projects" height="36" /></a>
+    <a href="https://github.com/Akshat96af/Everything-Built-So-Far"><img src="./assets/badge-projects.svg?v=2" alt="Projects" height="36" /></a>
     &nbsp;&nbsp;
-    <a href="https://instagram.com/_.a.k.s.h.a.t._"><img src="./assets/badge-instagram.svg" alt="Instagram" height="36" /></a>
+    <a href="https://instagram.com/_.a.k.s.h.a.t._"><img src="./assets/badge-instagram.svg?v=2" alt="Instagram" height="36" /></a>
     &nbsp;&nbsp;
-    <a href="#"><img src="./assets/badge-linkedin.svg" alt="LinkedIn" height="36" /></a>
+    <a href="#"><img src="./assets/badge-linkedin.svg?v=2" alt="LinkedIn" height="36" /></a>
   </p>
 
 </div>
