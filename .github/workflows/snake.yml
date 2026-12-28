@@ -31,14 +31,14 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" dist  # snk's Docker step leaves dist/ owned by root
           node .github/scripts/polish-snake.mjs dist/github-contribution-grid-snake-dark.svg
 
-      # 3D card: the year's contributions 3D-printed week by week, plus a stats row.
-      - name: Build 3D Contributions SVG
+      # Contributions card: the year as an LED spectrum meter, one column per week, plus a stats row.
+      - name: Build Contributions SVG
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api graphql -f query='query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}' \
             -f u="${{ github.repository_owner }}" --jq '.data.user.contributionsCollection.contributionCalendar' > "$RUNNER_TEMP/calendar.json"
-          node .github/scripts/contrib-3d.mjs "$RUNNER_TEMP/calendar.json" dist/contributions-3d.svg
+          node .github/scripts/contrib-wave.mjs "$RUNNER_TEMP/calendar.json" dist/contributions-wave.svg
 
       - name: Push Snake SVG to Output Branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
