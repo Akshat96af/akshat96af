@@ -25,11 +25,17 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#22D3EE&color_dots=#10121A,#34317E,#5046CB,#818CF8,#22D3EE
 
-      # Wraps snk's output in the premium card (glow, comet tail, bursts, header).
-      # Fails if snk's format changes, so the last good SVG stays published.
+      # Wraps snk's output in the premium cards: the 3D trial (tilted floor of blocks,
+      # hovering voxel snake, total contributions) and the classic 2D card as backup.
+      # Fails if snk's format changes, so the last good SVGs stay published.
       - name: Polish Snake SVG
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           sudo chown -R "$(id -u):$(id -g)" dist  # snk's Docker step leaves dist/ owned by root
+          total=$(gh api graphql -f query='query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions}}}}' \
+            -f u="${{ github.repository_owner }}" --jq '.data.user.contributionsCollection.contributionCalendar.totalContributions')
+          node .github/scripts/polish-snake.mjs dist/github-contribution-grid-snake-dark.svg dist/github-contribution-grid-snake-3d.svg --3d --total="$total"
           node .github/scripts/polish-snake.mjs dist/github-contribution-grid-snake-dark.svg
 
       - name: Push Snake SVG to Output Branch
