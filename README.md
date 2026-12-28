@@ -1,11 +1,11 @@
-<!-- 3D trial. Backup (classic): ./assets/hero.svg?v=16 and output/github-contribution-grid-snake-dark.svg -->
+<!-- Classic. Backup (3D trial): ./assets/hero-3d.svg?v=3 and output/contributions-wave.svg -->
 <div align="center">
 
-  <img src="./assets/hero-3d.svg?v=3" alt="Akshat Joshi" width="100%" />
+  <img src="./assets/hero.svg?v=16" alt="Akshat Joshi" width="100%" />
 
   <br/><br/>
 
-  <img alt="Contributions, weekly LED meter" src="https://raw.githubusercontent.com/Akshat96af/Akshat96af/output/contributions-wave.svg" width="100%" />
+  <img alt="Contribution snake" src="https://raw.githubusercontent.com/Akshat96af/Akshat96af/output/github-contribution-grid-snake-dark.svg" width="100%" />
 
   <br/><br/>
 
