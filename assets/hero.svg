@@ -72,7 +72,6 @@
       .halo  { opacity: .22; animation: halo 7.5s ease-in-out infinite; }
       .lit   { opacity: 0; animation: lit 7.5s ease-in-out infinite; }
       .ember  { opacity: 0; animation-name: ember; animation-timing-function: linear; animation-iteration-count: infinite; }
-      .beam    { animation: beam 16s linear infinite; }
 
       /* Heartbeat: a greeting appears, sends one pulse down the line, the next greeting takes over */
       .hi      { opacity: 0; animation: hi 18s ease-in-out infinite; }
@@ -104,13 +103,12 @@
       @keyframes halo  { 0% { opacity: .2; } 6% { opacity: .95; } 18%, 100% { opacity: .2; } }
       @keyframes lit   { 0% { opacity: 0; } 6% { opacity: 1; } 18%, 100% { opacity: 0; } }
       @keyframes ember  { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 70% { opacity: .5; } 100% { transform: translateY(-190px); opacity: 0; } }
-      @keyframes beam { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
 
       @media (prefers-reduced-motion: reduce) {
         * { animation: none !important; }
         .type, .fill { transform: none; }
         .a3, .a5, .a5b, .a6, .cell-on, .toast { opacity: 1; }
-        .cell-ping, .bloom, .beam, .spark, .wave, .confetti, .trace, .pulse-run, .pulse-ring, .hi1, .hi2, .hi3, .hi4, .hi5 { display: none; }
+        .cell-ping, .bloom, .spark, .wave, .confetti, .trace, .pulse-run, .pulse-ring, .hi1, .hi2, .hi3, .hi4, .hi5 { display: none; }
         .hi0 { opacity: 1; }
         .draw { stroke-dashoffset: 0; }
         .lit, .sweep, .ember { display: none; }
@@ -551,10 +549,6 @@
 
     <!-- ============ FINISH ============ -->
     <path d="M80 .6h800" stroke="url(#top-edge)"/>
-    <!-- Border beam: one soft light orbiting the frame -->
-    <g filter="url(#beam-glow)" fill="none" stroke-linecap="round">
-      <path class="beam" pathLength="1000" stroke-dasharray="90 910" stroke="#A5B4FC" stroke-opacity=".45" stroke-width="1.2" d="M20 .7H940A19.3 19.3 0 0 1 959.3 20V300A19.3 19.3 0 0 1 940 319.3H20A19.3 19.3 0 0 1 .7 300V20A19.3 19.3 0 0 1 20 .7Z"/>
-    </g>
   </g>
   <rect x=".5" y=".5" width="959" height="319" rx="19.5" stroke="#fff" stroke-opacity=".08"/>
 </svg>

@@ -9,7 +9,7 @@ const [, , inPath, outPath = inPath] = process.argv;
 const src = readFileSync(inPath, 'utf8');
 const need = (ok, msg) => { if (!ok) throw new Error(`polish-snake: ${msg} (did snk's output format change?)`); };
 
-const style = src.match(/<style>([\s\S]*?)<\/style>/)?.[1];
+let style = src.match(/<style>([\s\S]*?)<\/style>/)?.[1];
 need(style, 'no <style> block');
 const T = Number(style.match(/(\d+)ms/)?.[1]);
 need(T > 0, 'no animation duration');
@@ -40,6 +40,37 @@ const stack = body.match(/<rect class="u u\d+"[^>]*\/>/g) ?? [];
 body = body.replace(/<rect class="[su] [su]\d+"[^>]*\/>/g, '');
 need(/class="c/.test(body), 'no grid cells');
 
+// Return trip: after the last bite the snake heads home, and every column it passes pops back
+// to life behind it, so the year is rebuilt by the time the snake reaches its start (perfect loop).
+const headX = (pct) => { // head's x (translate px) at a loop percentage, from snk's keyframes
+  for (let i = 1; i < pts.length; i++) if (pts[i][0] >= pct) {
+    const [p0, x0] = pts[i - 1], [p1, x1] = pts[i];
+    return p1 === p0 ? x1 : x0 + ((x1 - x0) * (pct - p0)) / (p1 - p0);
+  }
+  return pts[pts.length - 1][1];
+};
+const lastBite = (Math.max(...[...eaten.values()].map((e) => e.t)) / T) * 100;
+const endPct = pts[pts.length - 1][0];
+need(lastBite < endPct - 2, `no time left for the rebuild (last bite at ${lastBite.toFixed(1)}%)`);
+const cells = new Map([...body.matchAll(/<rect class="c (c[0-9a-z]+)" x="([\d.]+)" y="([\d.]+)"/g)].map(([, c, x, y]) => [c, { x: +x, y: +y }]));
+const POP = 1.1; // % of the loop a rebuild pop lasts
+const rebuildAt = (cls) => { // first moment after the last bite when the head is at or left of this column
+  const { x } = cells.get(cls), q = (eaten.get(cls).t / T) * 100;
+  let pct = Math.max(lastBite + 0.4, q + 0.6);
+  while (pct < endPct && headX(pct) > x - 2) pct += 0.02;
+  return Math.min(pct + 0.15, 99.6 - POP - (330 / T) * 100);
+};
+const rebuild = new Map([...eaten.keys()].map((c) => [c, rebuildAt(c)]));
+const f = (n) => n.toFixed(3);
+style = style.replace(/@keyframes (c[0-9a-z]+)\{([\d.]+)%\{fill:var\(--(c\d)\)\}([\d.]+)%,100%\{fill:var\(--ce\)\}\}/g, (m, cls, p, lvl, q) => {
+  const r = rebuild.get(cls);
+  return r ? `@keyframes ${cls}{${p}%{fill:var(--${lvl})}${q}%,${f(r + 0.35)}%{fill:var(--ce)}${f(r + 0.5)}%,100%{fill:var(--${lvl})}}` : m;
+});
+const pops = [...rebuild].map(([c, r]) => {
+  const { x, y } = cells.get(c);
+  return `<rect class="pop" x="${x}" y="${y}" width="12" height="12" rx="2" style="animation-delay:${Math.round((r / 100) * T + (y / 16) * 55)}ms;--k:var(--${eaten.get(c).lvl})"/>`;
+}).join('');
+
 const bursts = [...body.matchAll(/<rect class="c (c[0-9a-z]+)" x="([\d.]+)" y="([\d.]+)"/g)]
   .filter(([, c]) => eaten.has(c))
   .map(([, c, x, y]) => {
@@ -63,7 +94,7 @@ const snake = Array.from({ length: segs.length + TAIL }, (_, i) => {
 
 const burstSpan = ((400 / T) * 100).toFixed(3);
 const css = `
-:root{--ce:#10121A;--c0:#10121A;--cb:#ffffff07}
+:root{--ce:#818CF80F;--c0:#818CF80F;--cb:#A5B4FC0D}
 .sans{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI Variable Display','Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif}
 .mono{font-family:ui-monospace,'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace}
 .b{fill:var(--k);fill-opacity:.45;stroke:var(--k);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center;animation:burst ${T}ms cubic-bezier(.1,.6,.3,1) infinite}
@@ -73,16 +104,19 @@ const css = `
 .drift-b{animation:driftB 21s ease-in-out infinite alternate}
 @keyframes driftA{to{transform:translate(220px,30px) scale(1.15)}}
 @keyframes driftB{to{transform:translate(-260px,-20px) scale(1.2)}}
-.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
-@keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.s,.b,.halo{display:none}}`;
+/* Rebuild pop: the square springs up oversized and white-hot, then settles into its colour */
+.pop{fill:var(--k);opacity:0;transform-box:fill-box;transform-origin:center;filter:url(#glow);animation:pop ${T}ms cubic-bezier(.2,.9,.3,1.25) infinite}
+@keyframes pop{0%{opacity:1;transform:scale(.25);fill:color-mix(in srgb,var(--k) 55%,#fff)}${f(POP * 0.45)}%{opacity:1;transform:scale(1.18);fill:color-mix(in srgb,var(--k) 75%,#fff)}${f(POP)}%{opacity:1;transform:scale(1);fill:var(--k)}${f(POP + 0.25)}%,100%{opacity:0;transform:scale(1)}}
+.trackfade{animation:trackfade ${T}ms linear infinite}
+@keyframes trackfade{0%{opacity:0}1%,${f(endPct - 1.5)}%{opacity:1}${f(endPct)}%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.s,.b,.halo,.pop{display:none}}`;
 
 const legend = [0, 1, 2, 3, 4].map((i) =>
   `<rect x="${i * 14}" y="0" width="10" height="10" rx="2.5" style="fill:var(--c${i})" stroke="#fff" stroke-opacity=".06"/>`).join('');
 
 const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 268" width="960" height="268" fill="none" role="img" aria-labelledby="st sd">
 <title id="st">Contribution graph</title>
-<desc id="sd">A glowing snake eats the last year of contributions. Generated with Platane/snk, polished in this repo's workflow.</desc>
+<desc id="sd">A glowing snake eats the last year of contributions; on its way home it rebuilds every eaten day, so the loop restarts on a full graph. Generated with Platane/snk, polished in this repo's workflow.</desc>
 <style>${style}${css}</style>
 <defs>
   <clipPath id="card"><rect width="960" height="268" rx="20"/></clipPath>
@@ -102,9 +136,7 @@ const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 268" width
   <rect width="960" height="268" filter="url(#grain)"/>
 
   <g transform="translate(58 30)">
-    <circle class="ping" cx="5" cy="11" r="3.5" fill="#22D3EE"/>
-    <circle cx="5" cy="11" r="3.5" fill="#22D3EE"/>
-    <text class="sans" x="18" y="16" font-size="15" font-weight="700" letter-spacing="-.2" fill="#E6EDF3">Contributions<tspan class="mono" dx="10" font-size="11" font-weight="400" letter-spacing="0" fill="#94A3B8">· last 12 months</tspan></text>
+    <text class="sans" x="0" y="16" font-size="15" font-weight="700" letter-spacing="-.2" fill="#E6EDF3">Contributions<tspan class="mono" dx="10" font-size="11" font-weight="400" letter-spacing="0" fill="#94A3B8">· last 12 months</tspan></text>
   </g>
   <g transform="translate(804 36)" class="mono" font-size="10.5" fill="#94A3B8">
     <text x="-8" y="9" text-anchor="end">Less</text>
@@ -117,7 +149,8 @@ const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 268" width
     ${body}
     <circle class="s s0 halo" cx="8" cy="8" r="60"/>
     ${bursts}
-    <g transform="translate(0 -14)">
+    ${pops}
+    <g transform="translate(0 -14)" class="trackfade">
       <rect x="0" y="147" width="846" height="6" rx="3" fill="#fff" fill-opacity=".045"/>
       <g clip-path="url(#track)">${stack.join('')}</g>
     </g>
@@ -131,4 +164,4 @@ const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 268" width
 `;
 
 writeFileSync(outPath, out);
-console.log(`polish-snake: ${steps} steps @ ${step.toFixed(1)}ms, ${eaten.size} bursts, ${segs.length}+${TAIL} segments -> ${outPath}`);
+console.log(`polish-snake: rebuild from ${lastBite.toFixed(1)}% to ${Math.max(...rebuild.values()).toFixed(1)}%, ${steps} steps @ ${step.toFixed(1)}ms, ${eaten.size} bursts, ${segs.length}+${TAIL} segments -> ${outPath}`);
